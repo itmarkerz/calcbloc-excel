@@ -33,6 +33,8 @@ export interface CountryInfo {
   currency: string;
   years: string[];
   current_year: string;
+  /** Tax years the calculations can use, newest first (API 1.11+). Without year the API uses the newest that has started. */
+  calculation_years?: string[];
   years_available?: string[];
   available_endpoints: string[];
   tables_only: boolean;

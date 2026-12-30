@@ -33,7 +33,7 @@ Arguments in common:
 
 - **country**: a CalcBloc country code (`uk`, `us`, `new-zealand`), the country's name (`"United Kingdom"`) or its two-letter ISO code (`gb`, `nz`, `de`). Leave it empty (`""`) to use the default country set in the task pane.
 - **region**: where the country needs one, e.g. a US state (`"ca"`, `"ny"`), a Canadian province (`"on"`), `"scotland"`, an Australian state for employer cost (`"nsw"`). Codes or names both work. Empty uses the default region when the country is the default country.
-- **year**: a tax year as CalcBloc lists it, `2026` or `"2026-27"`. Calculations (NET, TAX, EMPLOYER_COST) use the current tax year; earlier years are available to RATE and the task pane.
+- **year**: a tax year as CalcBloc lists it, `2026` or `"2026-27"`. Calculations (NET, TAX, EMPLOYER_COST) can use the years the country's calculator has (2027 and 2026 for most calendar-year countries from 1 January 2027); left empty, they use the newest year that has started. Earlier years are available to RATE and the task pane.
 
 Errors appear as Excel errors with an explanation in the cell's error tooltip: `#VALUE!` for an argument that can't be used (unknown region, negative salary), `#N/A` when CalcBloc has no answer (no calculator for that country yet, daily limit reached, no connection).
 

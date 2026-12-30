@@ -1009,10 +1009,13 @@ export async function runCalc(deps: Deps, c: CountryInfo, endpoint: CalcEndpoint
 
   const year = resolveYear(yearIn);
   if (year && year !== "latest") {
-    // The API runs calculations for the current tax year only; earlier years are served as tax tables.
-    if (year !== c.current_year) {
+    // The API calculates the years in calculation_years (API 1.11+; older responses: the current tax year only).
+    // Other years are served as tax tables.
+    const calcYears = c.calculation_years?.length ? c.calculation_years : [c.current_year];
+    if (!calcYears.includes(year)) {
       const tables = c.endpoints["tax-tables"].years.includes(year) ? ` ${year} is available as tax tables (CALCBLOC.RATE or the task pane).` : "";
-      throw invalid(`${c.name} calculations use the current tax year, ${c.current_year}.${tables}`, "unsupported_year");
+      const which = calcYears.length > 1 ? `the tax years ${calcYears.join(", ")}` : `the tax year ${calcYears[0]} only`;
+      throw invalid(`${c.name} calculations are available for ${which}.${tables}`, "unsupported_year");
     }
     params.year = year;
   }

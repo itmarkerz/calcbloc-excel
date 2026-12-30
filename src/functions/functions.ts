@@ -30,7 +30,7 @@ async function wrap<T>(fn: () => Promise<T>): Promise<T> {
  * @param country Country code or name, e.g. "uk", "us", "germany". Empty uses the default country set in the task pane.
  * @param gross Annual gross salary in the country's currency (India: annual CTC).
  * @param [region] Region where the country needs one, e.g. US state "ca", Canadian province "on", "scotland".
- * @param [year] Tax year, e.g. 2026 or "2026-27". Calculations use the current tax year.
+ * @param [year] Tax year, e.g. 2026 or "2026-27". Calculations use the newest year that has started unless you give one the calculator has.
  * @returns Annual take-home pay.
  */
 async function net(country: string, gross: number, region?: string, year?: any): Promise<number> {
@@ -74,7 +74,7 @@ async function rate(country: string, section: string, label: any, year?: any, re
  * @param country Country code or name, e.g. "uk", "germany". Empty uses the default country.
  * @param gross Annual gross salary in the country's currency (India: annual CTC).
  * @param [region] Region where the country needs one, e.g. US state "ny", Australian state "nsw".
- * @param [year] Tax year, e.g. 2026 or "2026-27". Calculations use the current tax year.
+ * @param [year] Tax year, e.g. 2026 or "2026-27". Calculations use the newest year that has started unless you give one the calculator has.
  * @returns Annual cost to the employer.
  */
 async function employerCost(country: string, gross: number, region?: string, year?: any): Promise<number> {
